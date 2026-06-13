@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Note App</title>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous" />
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="App.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet" />
+  </head>
+  <body>
+    <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 9999">
+      <button
+        id="btn-top-scrool"
+        class="btn btn-primary rounded-circle d-flex align-items-center justify-content-center"
+        style="width: 50px; height: 50px">
+        <i class="fa-solid fa-arrow-up"></i>
+      </button>
+    </div>
+    <div class="text-center p-3">
+      <span class="fw-bold fs-6 text-bg-dark rounded-2 p-2"
+        ><i class="fa-solid fa-note-sticky me-1"></i>Quick Notes</span
+      >
+    </div>
+    <div class="d-flex justify-content-end pe-2 gap-2">
+      <button type="button" class="btn btn-primary" id="btnmodal">
+        <i class="fa-solid fa-plus me-1"></i>Add Note
+      </button>
+      <button type="button" id="mode" class="btn btn-dark">
+        <i class="fa-solid fa-moon me-1"></i>Dark Mode
+      </button>
+      <button type="button" id="clear" class="btn btn-danger">
+        <i class="fa-solid fa-trash me-1"></i>All Clear Notes
+      </button>
+    </div>
+
+    <div class="d-flex justify-content-center align-items-center p-3">
+      <div class="input-group w-25">
+        <span class="input-group-text bg-white border-end-0 rounded-start-pill">
+          <i class="fa-brands fa-sistrix fs-6"></i>
+        </span>
+
+        <input
+          type="search"
+          id="notefilter"
+          class="form-control rounded-pill rounded-start-0"
+          placeholder="Search by title" />
+      </div>
+    </div>
+
+    <div
+      class="d-flex justify-content-center gap-3 align-items-center p-3 flex-wrap"
+      id="note-card-conatiner"></div>
+    <div class="modal fade" id="note-modal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Note</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-3">
+              <label
+                for="Title"
+                class="form-label text-bg-secondary p-1 rounded-2"
+                >Note Title</label
+              >
+              <input type="text" class="form-control" id="Title" />
+            </div>
+            <div class="mb-3">
+              <label
+                for="Description"
+                class="form-label text-bg-secondary rounded-2"
+                >Note Description</label
+              >
+              <textarea class="form-control" id="Description"></textarea>
+            </div>
+            <div class="mb-3" id="alertdv"></div>
+          </div>
+          <div class="modal-footer d-flex justify-content-center">
+            <button type="button" id="save-note" class="btn btn-success">
+              <i class="fa-solid fa-floppy-disk me-1"></i> Save
+            </button>
+            <button type="button" id="clear-note" class="btn btn-danger">
+              <i class="fa-solid fa-trash me-1"></i> Clear
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="App.js"></script>
+  </body>
+</html>
