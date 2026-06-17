@@ -12,16 +12,16 @@ const btnmodal = document.querySelector("#btnmodal");
 const notefilter = document.querySelector("#notefilter");
 const btntopscrool = document.querySelector("#btn-top-scrool");
 let Notes = [];
-let ColorSelect;
 
-modal.addEventListener("show.bs.modal", () => {
+modal.addEventListener("show.bs.modal", async () => {
+  Title.value = "";
   Description.setAttribute("style", "height:207px");
-  Title.value = "Untitled";
   Description.value = "";
 });
 
 btnclear.addEventListener("click", () => {
-  Title.value = Description.value = "";
+  Title.value = "";
+  Description.value = "";
 });
 
 mode.addEventListener("click", () => {
@@ -36,19 +36,21 @@ mode.addEventListener("click", () => {
   }
 });
 
-notefilter.addEventListener("input", () => {
-  const allcards = document.querySelectorAll(".Note-Card");
-  const valuefilter = notefilter.value;
-  allcards.forEach((n) => {
-    const title = n
-      .querySelector(".note-title")
-      .textContent.toLocaleLowerCase();
-    if (title.includes(valuefilter)) {
-      n.setAttribute("style", "display: block");
-    } else {
-      n.setAttribute("style", "display: none");
-    }
-  });
+notefilter.addEventListener("keydown", (e) => {
+  if (e.keyCode === 13) {
+    const allcards = document.querySelectorAll(".Note-Card");
+    const valuefilter = notefilter.value;
+    allcards.forEach((n) => {
+      const title = n
+        .querySelector(".note-title")
+        .textContent.toLocaleLowerCase();
+      if (title.includes(valuefilter)) {
+        n.setAttribute("style", "display: block");
+      } else {
+        n.setAttribute("style", "display: none");
+      }
+    });
+  }
 });
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -133,6 +135,11 @@ function AlertMessage(TextContent) {
   div.textContent = TextContent;
   div.appendChild(btn);
   alertdv.appendChild(div);
+  if (div) {
+    setInterval(() => {
+      div.remove();
+    }, 3000);
+  }
 }
 
 clear.addEventListener("click", () => {

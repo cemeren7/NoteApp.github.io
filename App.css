@@ -3,6 +3,10 @@ button {
   font-size: 14px !important;
 }
 
+.form-control {
+  transition: all 0.4s ease !important;
+}
+
 button:hover {
   transform: scale(1.1);
 }
