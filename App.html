@@ -88,7 +88,11 @@
                 class="form-label text-bg-secondary p-1 rounded-2"
                 >Note Title</label
               >
-              <input type="text" class="form-control" id="Title" />
+              <input
+                type="text"
+                class="form-control"
+                id="Title"
+                placeholder="Untitled" />
             </div>
             <div class="mb-3">
               <label
@@ -96,12 +100,19 @@
                 class="form-label text-bg-secondary rounded-2"
                 >Note Description</label
               >
-              <textarea class="form-control" id="Description"></textarea>
+              <textarea
+                class="form-control"
+                id="Description"
+                placeholder="Write a note..."></textarea>
             </div>
             <div class="mb-3" id="alertdv"></div>
           </div>
           <div class="modal-footer d-flex justify-content-center">
-            <button type="button" id="save-note" class="btn btn-success">
+            <button
+              type="button"
+              id="save-note"
+              title="Enter"
+              class="btn btn-success">
               <i class="fa-solid fa-floppy-disk me-1"></i> Save
             </button>
             <button type="button" id="clear-note" class="btn btn-danger">

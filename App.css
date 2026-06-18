@@ -68,7 +68,13 @@ body.dark .form-control {
 }
 
 body.dark .note-description {
-  font-weight: 500;
+  font-weight: 600;
+}
+
+body.dark .note-title {
+  background: #021526;
+  border-left: 4px solid #a6a9aa;
+  color: white;
 }
 
 body.dark .form-control::placeholder {
@@ -111,20 +117,26 @@ body.dark .swal2-cancel {
 }
 
 .Note-Card:hover {
-  transform: translateY(3px);
+  transform: translateY(-3px);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
   transition: all 0.6s ease;
 }
 
 .note-title {
-  font-size: 18px;
-  font-weight: 600;
+  font-size: 17px;
+  font-weight: 500;
   color: #181b1d;
-  margin-bottom: 8px;
+  margin-bottom: 15px;
   line-height: 1.4;
   display: inline-block;
   word-break: break-word;
+  text-transform: capitalize;
+  background: linear-gradient(135deg, #fff7ed, #ffedd5);
+  border-left: 4px solid #fb923c;
+  padding: 6px 8px;
+  border-radius: 3px;
 }
+
 
 .note-description {
   font-size: 14px;

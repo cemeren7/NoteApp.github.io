@@ -4,7 +4,6 @@ const savenote = document.querySelector("#save-note");
 const Title = document.querySelector("#Title");
 const mode = document.querySelector("#mode");
 const alertdv = document.querySelector("#alertdv");
-const btnclose = document.querySelector(".btn-close");
 const btnclear = document.querySelector("#clear-note");
 const notecardconatiner = document.querySelector("#note-card-conatiner");
 const clear = document.querySelector("#clear");
@@ -13,11 +12,27 @@ const notefilter = document.querySelector("#notefilter");
 const btntopscrool = document.querySelector("#btn-top-scrool");
 let Notes = [];
 
-modal.addEventListener("show.bs.modal", async () => {
+modal.addEventListener("show.bs.modal", () => {
   Title.value = "";
   Description.setAttribute("style", "height:207px");
   Description.value = "";
 });
+
+modal.addEventListener("shown.bs.modal", () => {
+  Title.focus();
+});
+
+modal.addEventListener("keydown", (e) => {
+  if (e.keyCode === 13) {
+    e.preventDefault();
+    savenote.click();
+  }
+  if (e.keyCode === 46) {
+    e.preventDefault();
+    btnclear.click();
+  }
+});
+
 
 btnclear.addEventListener("click", () => {
   Title.value = "";
@@ -39,11 +54,16 @@ mode.addEventListener("click", () => {
 notefilter.addEventListener("keydown", (e) => {
   if (e.keyCode === 13) {
     const allcards = document.querySelectorAll(".Note-Card");
-    const valuefilter = notefilter.value;
+    const valuefilter = notefilter.value
+      .toLocaleLowerCase()
+      .replace(/\s+/g, "")
+      .trim();
     allcards.forEach((n) => {
       const title = n
         .querySelector(".note-title")
-        .textContent.toLocaleLowerCase();
+        .textContent.toLocaleLowerCase()
+        .replace(/\s+/g, "")
+        .trim();
       if (title.includes(valuefilter)) {
         n.setAttribute("style", "display: block");
       } else {
@@ -181,7 +201,6 @@ function CreateNoteCard(title, description) {
   divglobal.append(divtime, divtitle, divdescripton);
   notecardconatiner.appendChild(divglobal);
   let note = {
-    id: Date.now(),
     title: title,
     description: description,
     date: divtimespan.innerHTML,
