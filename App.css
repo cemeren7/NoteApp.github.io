@@ -20,7 +20,6 @@ body {
   padding: 6px !important;
 }
 
-/*todo dark mode*/
 body.dark span {
   background-color: white !important;
   color: #021526 !important;
@@ -73,7 +72,7 @@ body.dark .note-description {
 
 body.dark .note-title {
   background: #021526;
-  border-left: 4px solid #a6a9aa;
+  border-left: 4px solid #909394;
   color: white;
 }
 
@@ -83,6 +82,7 @@ body.dark .form-control::placeholder {
 
 .form-control::placeholder {
   color: #021526;
+  text-align: center;
 }
 
 body.dark .note-date {
@@ -102,9 +102,14 @@ body.dark .swal2-cancel {
   color: white !important;
 }
 
+.swal2-cancel,
+.swal2-confirm {
+  transform: none !important;
+}
+
 .Note-Card {
   width: 320px;
-  height: auto;
+  max-height: 350px;
   padding: 18px;
   border-radius: 12px;
   background: #ffffff;
@@ -113,11 +118,10 @@ body.dark .swal2-cancel {
   cursor: pointer;
   transition: all 0.2s ease;
   position: relative;
-  overflow: hidden;
+  overflow-y: scroll;
 }
 
 .Note-Card:hover {
-  transform: translateY(-3px);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
   transition: all 0.6s ease;
 }
@@ -134,9 +138,8 @@ body.dark .swal2-cancel {
   background: linear-gradient(135deg, #fff7ed, #ffedd5);
   border-left: 4px solid #fb923c;
   padding: 6px 8px;
-  border-radius: 3px;
+  border-radius: 4px;
 }
-
 
 .note-description {
   font-size: 14px;
@@ -152,11 +155,6 @@ body.dark .swal2-cancel {
   background: #dbdddf;
   padding: 4px 8px;
   border-radius: 6px;
-}
-
-.swal2-cancel,
-.swal2-confirm {
-  transform: none !important;
 }
 
 #notefilter:disabled,

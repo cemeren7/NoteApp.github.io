@@ -11,11 +11,13 @@ const btnmodal = document.querySelector("#btnmodal");
 const notefilter = document.querySelector("#notefilter");
 const btntopscrool = document.querySelector("#btn-top-scrool");
 let Notes = [];
+const tooltipTriggerList = document.querySelectorAll(
+  '[data-bs-toggle="tooltip"]',
+);
 
 modal.addEventListener("show.bs.modal", () => {
-  Title.value = "";
+  Title.value = Description.value = "";
   Description.setAttribute("style", "height:207px");
-  Description.value = "";
 });
 
 modal.addEventListener("shown.bs.modal", () => {
@@ -33,10 +35,38 @@ modal.addEventListener("keydown", (e) => {
   }
 });
 
+document.addEventListener("keydown", (e) => {
+  if (e.ctrlKey && e.altKey && e.key.toUpperCase() === "O") {
+    e.preventDefault();
+    btnmodal.click();
+  }
+  if (e.ctrlKey && e.altKey && e.key.toUpperCase() === "M") {
+    e.preventDefault();
+    mode.click();
+  }
+  if (e.ctrlKey && e.altKey && e.key.toUpperCase() === "C") {
+    e.preventDefault();
+    clear.click();
+  }
+});
 
-btnclear.addEventListener("click", () => {
-  Title.value = "";
-  Description.value = "";
+document.addEventListener("DOMContentLoaded", () => {
+  if (localStorage.getItem("Mode") === "Dark") {
+    document.body.classList.add("dark");
+    mode.innerHTML = "<i class='fa-solid fa-sun me-1'></i>Light Mode";
+  }
+  loadFromStorage();
+  controldisabledfilter();
+  controldisabledallclear();
+  ScroolControl();
+  ToolTipCreate();
+  if (notefilter.disabled === false) {
+    notefilter.focus();
+  }
+});
+
+window.addEventListener("scroll", () => {
+  ScroolControl();
 });
 
 mode.addEventListener("click", () => {
@@ -51,14 +81,17 @@ mode.addEventListener("click", () => {
   }
 });
 
+btnclear.addEventListener("click", () => {
+  Title.value = Description.value = "";
+});
+
 notefilter.addEventListener("keydown", (e) => {
   if (e.keyCode === 13) {
-    const allcards = document.querySelectorAll(".Note-Card");
     const valuefilter = notefilter.value
       .toLocaleLowerCase()
       .replace(/\s+/g, "")
       .trim();
-    allcards.forEach((n) => {
+    document.querySelectorAll(".Note-Card").forEach((n) => {
       const title = n
         .querySelector(".note-title")
         .textContent.toLocaleLowerCase()
@@ -73,20 +106,8 @@ notefilter.addEventListener("keydown", (e) => {
   }
 });
 
-document.addEventListener("DOMContentLoaded", () => {
-  if (localStorage.getItem("Mode") === "Dark") {
-    document.body.classList.add("dark");
-    mode.innerHTML = "<i class='fa-solid fa-sun me-1'></i>Light Mode";
-  }
-  loadFromStorage();
-  controldisabledfilter();
-  controldisabledallclear();
-  ScroolControl();
-});
-
 btnmodal.addEventListener("click", () => {
-  const modalInstance = bootstrap.Modal.getOrCreateInstance(modal);
-  modalInstance.show();
+  bootstrap.Modal.getOrCreateInstance(modal).show();
 });
 
 btntopscrool.addEventListener("click", () => {
@@ -131,8 +152,23 @@ savenote.addEventListener("click", () => {
   }
 });
 
-window.addEventListener("scroll", () => {
-  ScroolControl();
+clear.addEventListener("click", () => {
+  Swal.fire({
+    title: "Warning",
+    text: "Are you sure you want to clear the current notes?",
+    icon: "warning",
+    showCancelButton: true,
+    confirmButtonText: "Yes",
+    confirmButtonColor: "red",
+  }).then((result) => {
+    if (result.isConfirmed) {
+      Notes = [];
+      localStorage.removeItem("NotesArray");
+      renderNotes();
+      controldisabledfilter();
+      controldisabledallclear();
+    }
+  });
 });
 
 function ScroolControl() {
@@ -162,25 +198,6 @@ function AlertMessage(TextContent) {
   }
 }
 
-clear.addEventListener("click", () => {
-  Swal.fire({
-    title: "Warning",
-    text: "Are you sure you want to clear the current notes?",
-    icon: "warning",
-    showCancelButton: true,
-    confirmButtonText: "Yes",
-    confirmButtonColor: "red",
-  }).then((result) => {
-    if (result.isConfirmed) {
-      Notes = [];
-      localStorage.removeItem("NotesArray");
-      renderNotes();
-      controldisabledfilter();
-      controldisabledallclear();
-    }
-  });
-});
-
 function CreateNoteCard(title, description) {
   const divglobal = document.createElement("div");
   const divtitle = document.createElement("div");
@@ -191,7 +208,7 @@ function CreateNoteCard(title, description) {
   divtitle.textContent = title;
   divdescripton.textContent = description;
   divtimespan.innerHTML = `<i class="fa-solid fa-calendar me-1"></i> ${new Date().toLocaleString()}`;
-  divtime.className = "text-end mb-3 pe-3";
+  divtime.className = "text-end mb-3";
   divtimespan.className = "note-date";
   itrash.className = "fa-solid fa-trash ms-2";
   divglobal.className = "Note-Card";
@@ -208,10 +225,9 @@ function CreateNoteCard(title, description) {
   Notes.push(note);
   savestroge();
   renderNotes();
-  const modalInstance = bootstrap.Modal.getOrCreateInstance(modal);
-  modalInstance.hide();
   controldisabledfilter();
   controldisabledallclear();
+  bootstrap.Modal.getOrCreateInstance(modal).hide();
 }
 
 function loadFromStorage() {
@@ -229,7 +245,7 @@ function renderNotes() {
   Notes.forEach((note) => {
     notecardconatiner.innerHTML += `
             <div class="Note-Card">
-                <div class="text-end mb-3 pe-3">
+                <div class="text-end mb-3">
                 <span class="note-date">${note.date}</span>
                 <i class="fa-solid fa-trash ms-2"></i>
                 </div>
@@ -260,4 +276,10 @@ function controldisabledallclear() {
   } else {
     clear.disabled = true;
   }
+}
+
+function ToolTipCreate() {
+  tooltipTriggerList.forEach(
+    (tooltipTriggerEl) => new bootstrap.Tooltip(tooltipTriggerEl),
+  );
 }

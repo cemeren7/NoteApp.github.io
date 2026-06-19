@@ -42,13 +42,31 @@
       >
     </div>
     <div class="d-flex justify-content-center pe-2 gap-2">
-      <button type="button" class="btn btn-primary" id="btnmodal">
+      <button
+        type="button"
+        class="btn btn-primary"
+        data-bs-toggle="tooltip"
+        data-bs-title="Shortcut(Ctrl + Alt + O)"
+        data-bs-placement="bottom"
+        id="btnmodal">
         <i class="fa-solid fa-plus me-1"></i>Add Note
       </button>
-      <button type="button" id="mode" class="btn btn-dark">
+      <button
+        type="button"
+        id="mode"
+        data-bs-toggle="tooltip"
+        data-bs-title="Shortcut(Ctrl + Alt + M)"
+        data-bs-placement="bottom"
+        class="btn btn-dark">
         <i class="fa-solid fa-moon me-1"></i>Dark Mode
       </button>
-      <button type="button" id="clear" class="btn btn-danger">
+      <button
+        type="button"
+        id="clear"
+        data-bs-toggle="tooltip"
+        data-bs-title="Shortcut(Ctrl + Alt + C)"
+        data-bs-placement="bottom"
+        class="btn btn-danger">
         <i class="fa-solid fa-trash me-1"></i>All Clear Notes
       </button>
     </div>
@@ -68,13 +86,15 @@
     </div>
 
     <div
-      class="d-flex justify-content-center gap-3 align-items-center p-3 flex-wrap"
+      class="d-flex justify-content-center gap-3 align-items-center p-2 flex-wrap"
       id="note-card-conatiner"></div>
     <div class="modal fade" id="note-modal" tabindex="-1">
       <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
           <div class="modal-header">
-            <h5 class="modal-title">Note</h5>
+            <h5 class="modal-title">
+              <i class="fa-solid fa-note-sticky me-2"></i>Note İnfo
+            </h5>
             <button
               type="button"
               class="btn-close"
@@ -109,13 +129,21 @@
           </div>
           <div class="modal-footer d-flex justify-content-center">
             <button
+              data-bs-toggle="tooltip"
+              data-bs-title="Shortcut(Enter)"
+              data-bs-placement="bottom"
               type="button"
               id="save-note"
-              title="Enter"
               class="btn btn-success">
               <i class="fa-solid fa-floppy-disk me-1"></i> Save
             </button>
-            <button type="button" id="clear-note" class="btn btn-danger">
+            <button
+              type="button"
+              id="clear-note"
+              data-bs-toggle="tooltip"
+              data-bs-title="Shortcut(Delete)"
+              data-bs-placement="bottom"
+              class="btn btn-danger">
               <i class="fa-solid fa-trash me-1"></i> Clear
             </button>
           </div>
